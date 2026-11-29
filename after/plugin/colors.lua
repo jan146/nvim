@@ -3,7 +3,10 @@ function Cscheme(cscheme)
 	vim.cmd.colorscheme(cscheme)
 end
 
-require("neopywal").setup({
+local neopywal = require("neopywal")
+local C = neopywal.get_colors()
+
+neopywal.setup({
     -- This option allows to use a custom theme palettes for each Neopywal styles.
     -- For more information take a look at `https://github.com/RedsXDD/neopywal.nvim/blob/master/docs/neopywal-palettes.md`.
     -- use_palette = {
@@ -63,11 +66,19 @@ require("neopywal").setup({
 
     -- With this option you can create/overwrite any color.
     -- For more information take a look at `https://github.com/RedsXDD/neopywal.nvim/blob/master/docs/neopywal-colors.md`
-    -- custom_colors = {},
+    custom_colors = {
+        all = {
+            string = C.color1,
+        }
+    },
 
     -- With this option you can overwrite any highlight groups set by the colorscheme.
     -- For more information take a look at `https://github.com/RedsXDD/neopywal.nvim/blob/master/docs/neopywal-highlights.md`
-    -- custom_highlights = {},
+    custom_highlights = {
+        all = {
+            ["@keyword.import.python"] = { fg = C.color1 },
+        }
+    },
 
     -- Setting this to false disables all default file format highlights.
     -- Useful if you want to enable specific file format options.

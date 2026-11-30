@@ -77,6 +77,10 @@ neopywal.setup({
     custom_highlights = {
         all = {
             ["@keyword.import.python"] = { fg = C.color1 },
+            Visual = {
+                bg = "#575757",
+                fg = "NONE", -- Otherwise neopywal makes all selected text one fg color
+            },
         }
     },
 

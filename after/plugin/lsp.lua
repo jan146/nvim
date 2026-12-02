@@ -100,6 +100,9 @@ local function comparator_assignable (entry1, entry2)
   return nil
 end
 cmp.setup({
+  sources = {
+    {name = 'nvim_lsp'},
+  },
   mapping = cmp.mapping.preset.insert({
     -- confirm completion
     ['<CR>'] = cmp.mapping.confirm({select = true}),

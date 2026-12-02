@@ -1,7 +1,10 @@
+local usePywal = vim.g.colors_name and vim.g.colors_name:lower():find("pywal") ~= nil
+local theme = usePywal and "pywal" or "auto"
+
 require('lualine').setup {
   options = {
     icons_enabled = true,
-    theme = 'auto',
+    theme = theme,
     component_separators = { left = '', right = ''},
     section_separators = { left = '', right = ''},
     disabled_filetypes = {

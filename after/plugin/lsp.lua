@@ -125,3 +125,13 @@ cmp.setup({
     },
   }
 })
+
+vim.diagnostic.config({
+    -- Keep diagnostics column in insert mode
+    -- This prevents the column from disappearing in insert and reappearing in normal mode
+    -- Which is very annoying and distracting
+    -- update_in_insert = true,
+    -- Although, it will still jump if column is not present in normal mode
+    -- So just disable the column ...
+    signs = false;
+})
